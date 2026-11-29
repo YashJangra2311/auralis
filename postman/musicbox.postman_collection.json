@@ -1,0 +1,349 @@
+{
+ "info": {
+  "name": "Auralis",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:5000/api"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "refresh",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Register",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/register",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Test\", \"email\": \"t@t.com\", \"password\": \"secret1\"}"
+    }
+   }
+  },
+  {
+   "name": "Login (admin)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"admin@musicbox.dev\", \"password\": \"admin123\"}"
+    }
+   }
+  },
+  {
+   "name": "Refresh",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/refresh",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"refreshToken\": \"{{refresh}}\"}"
+    }
+   }
+  },
+  {
+   "name": "Me",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/me"
+   }
+  },
+  {
+   "name": "Logout",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/logout"
+   }
+  },
+  {
+   "name": "List tracks",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/tracks?q=&genre=&mood="
+   }
+  },
+  {
+   "name": "Top 10",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/tracks/top"
+   }
+  },
+  {
+   "name": "Recent",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/tracks/recent"
+   }
+  },
+  {
+   "name": "Add track (admin)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/tracks",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\": \"New\", \"artist\": \"Me\", \"genre\": \"pop\", \"mood\": \"happy\", \"audioUrl\": \"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3\"}"
+    }
+   }
+  },
+  {
+   "name": "Delete track (admin)",
+   "request": {
+    "method": "DELETE",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/tracks/:id"
+   }
+  },
+  {
+   "name": "Play",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/tracks/:id/play"
+   }
+  },
+  {
+   "name": "Like toggle",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/tracks/:id/like"
+   }
+  },
+  {
+   "name": "Liked",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/tracks/liked"
+   }
+  },
+  {
+   "name": "My playlists",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/playlists"
+   }
+  },
+  {
+   "name": "Create playlist",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/playlists",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Gym\"}"
+    }
+   }
+  },
+  {
+   "name": "Mood playlist",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/playlists/mood/happy"
+   }
+  },
+  {
+   "name": "Add to playlist",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/playlists/:id/tracks",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"trackId\": \"<trackId>\"}"
+    }
+   }
+  },
+  {
+   "name": "Remove from playlist",
+   "request": {
+    "method": "DELETE",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/playlists/:id/tracks/:trackId"
+   }
+  },
+  {
+   "name": "Delete playlist",
+   "request": {
+    "method": "DELETE",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/playlists/:id"
+   }
+  }
+ ]
+}
