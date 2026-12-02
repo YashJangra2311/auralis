@@ -29,7 +29,7 @@ const join = [
 exports.top10 = async (req, res, next) => {
   try {
     res.json(await PlayHistory.aggregate([
-      { $match: { playedAt: { $gte: new Date(Date.now() - 7 * 864e5) } } },
+      { $match: { playedAt: { $gte: new Date(Date.now() - 7 * 864e5) }, ...(req.mine ? { user: req.user._id } : {}) } },
       { $group: { _id: '$track', weeklyPlays: { $sum: 1 } } },
       { $sort: { weeklyPlays: -1 } }, { $limit: 10 }, ...join,
       { $replaceRoot: { newRoot: { $mergeObjects: ['$track', { weeklyPlays: '$weeklyPlays' }] } } },
@@ -68,3 +68,4 @@ exports.history = async (req, res, next) => {
   } catch (e) { next(e); }
 };
 exports.clearHistory = async (req, res, next) => { try { await PlayHistory.deleteMany({ user: req.user._id }); res.json({ message: 'History cleared' }); } catch (e) { next(e); } };
+exports.myTop = (req, res, next) => { req.mine = true; return exports.top10(req, res, next); };
